@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 4 — Đào tạo &amp; Kỹ thuật Phỏng vấn Cao cấp | XLEADER ACADEMY</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C22620;--gold:#D4AF37;--ink:#1A1A1A;--gray:#595959;--lgray:#F2F2F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Aptos Display','Segoe UI',Arial,sans-serif;background:#fff;color:var(--ink);padding:0 0 40px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+h1,h2,h3,.os{font-family:'Oswald',sans-serif}
+.hero{background:linear-gradient(135deg,#A81E19,var(--red) 55%,#D93832);color:#fff;padding:30px 0 26px;margin-bottom:18px}
+.hero .brand{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-family:'Oswald';font-weight:600;margin-bottom:8px}
+.hero .htag{display:inline-block;font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 11px;margin-bottom:10px}
+.hero h1{font-size:29px;font-weight:700;text-transform:uppercase;line-height:1.2}
+.hero h1 span{color:var(--gold);font-size:14px;display:block;letter-spacing:.16em;margin-bottom:5px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.nav a{font-family:'Oswald';font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:7px 12px;text-decoration:none}
+.nav a:hover{background:var(--red);color:#fff}
+.nav a.home{background:var(--ink);border-color:var(--ink);color:#fff}
+/* ===== HỆ THỐNG TIÊU ĐỀ PHÂN CẤP ===== */
+/* Cấp 1 — Mục lớn: số trong ô đỏ + tên lớn + đường kẻ tách mục */
+.sec{display:flex;gap:15px;align-items:flex-start;margin:44px 0 14px;padding-top:20px;border-top:3px solid var(--ink)}
+.sec .num{flex:none;width:50px;height:50px;background:var(--red);color:#fff;font-family:'Oswald';font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec .tx{flex:1;padding-top:1px}
+.sec .kicker{font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px}
+.sec h2{font-size:25px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.14}
+.sec h2 span{color:var(--red)}
+.sec .lead{font-size:13px;color:var(--gray);margin-top:8px;line-height:1.55;max-width:920px}
+/* Cấp 2 — Sub-heading: gạch vàng + nền nhạt */
+.sub{font-family:'Oswald';font-size:15.5px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);border-left:5px solid var(--gold);background:var(--lgray);padding:8px 14px;margin:20px 0 11px}
+/* ===== KHỐI NỘI DUNG ===== */
+.banner{background:var(--ink);color:#fff;padding:16px 20px;border-left:6px solid var(--gold)}
+.banner .os{font-family:'Oswald';font-size:16px;font-weight:600;text-transform:uppercase;color:var(--gold);line-height:1.3}
+.banner p{font-size:12.8px;color:rgba(255,255,255,.9);margin-top:5px;line-height:1.55}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid #E2E2E2;border-top:4px solid var(--gold);padding:13px 15px;background:#fff}
+.card.red{border-top-color:var(--red)}
+.card h3{font-size:14.5px;font-weight:600;text-transform:uppercase;color:var(--red);line-height:1.3}
+.card .role{display:inline-block;font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px;margin:7px 0}
+.card p{font-size:12.4px;color:var(--gray);line-height:1.5}
+.card .sig{margin-top:7px;padding-top:7px;border-top:1px dashed #E2E2E2;font-size:11.8px;color:var(--ink);line-height:1.5}
+.card .sig b{color:var(--red)}.card .sig .l{font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.bignum{display:flex;gap:12px;flex-wrap:wrap}
+.bignum .oc{flex:1;min-width:150px;border:1px solid #E2E2E2;border-bottom:5px solid var(--gold);padding:14px}
+.bignum .oc .big{font-family:'Oswald';font-size:34px;font-weight:700;color:var(--red);line-height:1;text-align:center}
+.bignum .oc .t{font-family:'Oswald';font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--ink);margin-top:6px;text-align:center}
+.bignum .oc p{font-size:11.4px;color:var(--gray);margin-top:5px;line-height:1.42;text-align:center}
+.two{display:flex;gap:12px;flex-wrap:wrap}
+.two>div{flex:1;min-width:230px;border:1px solid #E2E2E2;padding:14px 16px}
+.two .a{border-left:5px solid var(--gold)}.two .b{border-left:5px solid var(--red)}
+.two .os{font-family:'Oswald';font-size:14.5px;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.two p{font-size:12.2px;color:var(--gray);margin-top:6px;line-height:1.52}
+.two .sig{margin-top:6px;font-size:11.6px;color:var(--ink);line-height:1.48}.two .sig b{color:var(--red)}
+.chain{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.chain .oc{flex:1;min-width:135px;border:1px solid #E2E2E2;border-bottom:4px solid var(--gold);padding:12px 11px}
+.chain .oc.red{border-bottom-color:var(--red)}
+.chain .oc .os{font-family:'Oswald';font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--red);text-align:center;display:block}
+.chain .oc p{font-size:11.4px;color:var(--gray);margin-top:5px;line-height:1.42}
+.chain .arr{display:flex;align-items:center;font-size:22px;color:var(--gold);font-weight:700}
+.steps{display:grid;gap:0}
+.steps.s3{grid-template-columns:repeat(3,1fr)}.steps.s4{grid-template-columns:repeat(4,1fr)}
+.step{position:relative;border:1px solid #E2E2E2;padding:13px 14px;background:#fff}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;transform:translateY(-50%) rotate(45deg);width:16px;height:16px;background:var(--gold);z-index:2}
+.step .n{font-family:'Oswald';font-size:22px;font-weight:700;color:var(--gold);line-height:1}
+.step h3{font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--ink);margin:6px 0 5px;line-height:1.25}
+.step p{font-size:11.4px;color:var(--gray);line-height:1.45}
+.step .ex{margin-top:5px;font-size:11px;color:var(--ink);line-height:1.4}.step .ex b{color:var(--red)}
+/* ===== KIM TỰ THÁP ===== */
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:7px;margin:12px 0}
+.pyramid .lv{text-align:center;padding:15px 22px}
+.pyramid .lv .os{font-family:'Oswald';font-size:14.5px;font-weight:700;text-transform:uppercase;line-height:1.25}
+.pyramid .lv p{font-size:11.8px;margin-top:5px;line-height:1.45}
+.pyramid .lv .cap{font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px;opacity:.85}
+.pyramid .lv1{width:52%;min-width:260px;background:var(--gold);color:var(--ink)}
+.pyramid .lv1 .os{color:var(--red)}.pyramid .lv1 .cap{color:var(--red)}
+.pyramid .lv2{width:76%;min-width:300px;background:#9A1B16;color:#fff}
+.pyramid .lv2 .os,.pyramid .lv2 .cap{color:var(--gold)}
+.pyramid .lv3{width:100%;background:var(--red);color:#fff}
+.pyramid .lv3 .os,.pyramid .lv3 .cap{color:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.6px}
+.tbl th,.tbl td{border:1px solid #E2E2E2;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.45}
+.tbl th{background:var(--ink);color:#fff;font-family:'Oswald';font-weight:600;text-transform:uppercase;font-size:11px}
+.tbl td.a{color:var(--red);background:#FCF3F2}
+.scroll{overflow-x:auto}
+.note{border-left:5px solid var(--gold);background:#FBF6E4;padding:11px 15px;margin:10px 0;font-size:12.7px;color:var(--ink);line-height:1.6}
+.note b{color:var(--red)}
+.end{background:linear-gradient(135deg,#A81E19,var(--red));color:#fff;padding:22px;margin-top:12px;text-align:center}
+.end .os{font-family:'Oswald';font-size:19px;font-weight:700;text-transform:uppercase;line-height:1.3}
+.end p{color:rgba(255,255,255,.92);font-size:13px;margin-top:7px}
+footer{margin-top:34px;border-top:1px solid #E2E2E2;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-family:'Oswald';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+footer .b{color:var(--red);font-weight:600}
+@media(max-width:860px){.g3,.steps.s3,.steps.s4{grid-template-columns:1fr 1fr}.hero h1{font-size:23px}.sec h2{font-size:21px}}
+@media(max-width:600px){.g3,.g2,.steps.s3,.steps.s4{grid-template-columns:1fr}.pyramid .lv1,.pyramid .lv2,.pyramid .lv3{width:100%;min-width:0}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav{display:none}.step:not(:last-child)::after{display:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="brand">XLEADER ACADEMY</div>
+  <span class="htag">Buổi 4 · Thực thi</span>
+  <h1><span>Thương hiệu Tuyển dụng &amp; Chiêu mộ Right Person</span>Đào tạo &amp; Kỹ thuật Phỏng vấn Cao cấp</h1>
+</div></div>
+
+<div class="wrap">
+  <div class="nav"><a class="home" href="ban-do-tong.html">&larr; Bản đồ tổng</a><a href="buoi-3.html">&#9664; Buổi 3</a></div>
+
+  <!-- 1 -->
+  <div class="sec"><div class="num">1</div><div class="tx"><span class="kicker">Mục 1</span><h2>Hệ thống Đào tạo &amp; <span>Văn hóa Học tập</span></h2><div class="lead">Đào tạo chỉ có giá trị khi thoát "phong trào" để thành văn hóa. Sai lầm là biến việc học thành nhiệm vụ "được trả tiền" — biến nâng cấp bản thân thành hành vi đối phó.</div></div></div>
+  <div class="banner"><div class="os">Học tập = Trách nhiệm để thăng tiến</div><p>Là điều kiện tiên quyết cho mọi chính sách đãi ngộ. Learning Path phải "may đo" theo "nỗi đau" từng bộ phận (C&amp;B cần luật lao động &amp; phân tích lương; Tuyển dụng cần kỹ năng đánh giá con người &amp; EB). Từ chối học = từ chối sự phát triển của tổ chức.</p></div>
+
+  <div class="sub">Quy trình 4 bước xây văn hóa học tập</div>
+  <div class="steps s4">
+    <div class="step"><div class="n">1</div><h3>Xác định Nỗi đau</h3><p>Trưởng bộ phận chỉ ra điểm yếu / quy trình vướng mắc hiện tại.</p></div>
+    <div class="step"><div class="n">2</div><h3>Thiết lập Lộ trình</h3><p>Giao KPI số giờ học bắt buộc qua hệ thống nội bộ (Gitiho/LMS).</p></div>
+    <div class="step"><div class="n">3</div><h3>Sàng lọc Định lượng</h3><p>Bắt buộc làm bài Test trên hệ thống. Không Test = không ghi nhận giờ học.</p></div>
+    <div class="step"><div class="n">4</div><h3>Ứng dụng Thực tế</h3><p>Đánh giá áp dụng kiến thức vào công việc, tạo Sáng kiến Đổi mới.</p></div>
+  </div>
+  <div class="bignum">
+    <div class="oc"><div class="big">12</div><div class="t">Khóa học / năm</div><p>Chuẩn tối thiểu mỗi nhân sự để cập nhật liên tục</p></div>
+    <div class="oc"><div class="big">60%</div><div class="t">Tiến độ KPI học tập</div><p>Đo qua dashboard nội bộ</p></div>
+    <div class="oc"><div class="big">75/100</div><div class="t">Điểm bài Test</div><p>Học phải tạo Output định lượng, trả về HR cuối tháng</p></div>
+  </div>
+
+  <div class="sub">Tháp Gamification — thúc đẩy học tập chủ động</div>
+  <div class="pyramid">
+    <div class="lv lv1"><span class="cap">Giá trị cao nhất</span><div class="os">Thưởng "Sáng kiến Đổi mới"</div><p>Thưởng sáng kiến áp dụng kiến thức mới giải quyết "nỗi đau" thực tế của doanh nghiệp.</p></div>
+    <div class="lv lv2"><span class="cap">Thúc đẩy thi đua</span><div class="os">Vinh danh "Ngôi sao Học tập"</div><p>Khen thưởng quý/năm cho cá nhân có số giờ học + kết quả Test xuất sắc.</p></div>
+    <div class="lv lv3"><span class="cap">Trạng thái tiêu chuẩn</span><div class="os">Đạt KPI Hàng tháng</div><p>Hoàn thành số giờ học bắt buộc — điều kiện cần để duy trì đánh giá (Review).</p></div>
+  </div>
+
+  <div class="sub">Phân bổ Đào tạo Nội bộ vs Bên ngoài</div>
+  <div class="two">
+    <div class="a"><div class="os">Đào tạo Nội bộ</div><p>Nền tảng Gitiho/LMS — kỹ năng nền tảng, tư duy chung, phổ cập diện rộng; không cần cam kết tài chính cá nhân.</p></div>
+    <div class="b"><div class="os">Đào tạo Bên ngoài</div><p>Nâng Level chuyên môn đặc thù (Marketing, Tech, Coaching).</p><div class="sig"><b>Bắt buộc:</b> ký "Cam kết đào tạo khấu hao 12 tháng" — nghỉ trước hạn hoàn phí theo tỷ lệ.</div></div>
+  </div>
+
+  <div class="sub">Quản trị sự đề kháng — khi nhân sự từ chối thay đổi</div>
+  <div class="chain">
+    <div class="oc red"><span class="os">Từ chối / kháng cự</span><p>Đánh giá sự lệch pha văn hóa cốt lõi</p></div><div class="arr">&rarr;</div>
+    <div class="oc red"><span class="os">Tác động lương</span><p>Vào tiêu chí đánh giá &amp; tăng lương hàng năm</p></div><div class="arr">&rarr;</div>
+    <div class="oc red"><span class="os">Chặn thăng tiến</span><p>Không lên Level = nhường cơ hội cho người khác</p></div><div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Sàng lọc &amp; thay thế</span><p>Giữ nhân sự đình trệ sẽ kéo lùi hệ thống</p></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="sec"><div class="num">2</div><div class="tx"><span class="kicker">Mục 2</span><h2>Kỹ thuật <span>Phỏng vấn</span> — từ Tư duy đến Thực thi</h2><div class="lead">Phỏng vấn là "thiết lập bối cảnh" để tìm dữ kiện (facts) — bằng chứng năng lực quá khứ, không phải câu trả lời hay.</div></div></div>
+  <div class="two">
+    <div class="a"><div class="os">JD — Job Description</div><p>Mô tả các đầu việc ứng viên phải làm.</p></div>
+    <div class="b"><div class="os">JS — Job Specification</div><p>Chân dung năng lực cần có — nhấn tiêu chí "cứng": ngoại hình (nếu cần), sức khỏe, <b>Nội lực</b> để chịu áp lực.</p></div>
+  </div>
+
+  <div class="sub">Quy trình phỏng vấn 3 giai đoạn</div>
+  <div class="steps s3">
+    <div class="step"><div class="n">1</div><h3>Opening</h3><p>Ice-breaking + <b>Set context</b>: giới thiệu bản thân, bức tranh chiến lược, lý do cần vị trí. Với Senior giúp NTD chủ động "bán" cơ hội.</p></div>
+    <div class="step"><div class="n">2</div><h3>Main Body</h3><p><b>Benchmark Environment</b>: đối soát quy mô công ty cũ (10 hay 100 người), ngành, độ phức tạp vai trò.</p></div>
+    <div class="step"><div class="n">3</div><h3>Closing</h3><p>Tổng hợp, ứng viên hỏi ngược, thảo luận kỳ vọng thu nhập, thống nhất next action.</p></div>
+  </div>
+
+  <div class="sub">Kiến trúc thực chiến — 4 bước</div>
+  <div class="steps s4">
+    <div class="step"><div class="n">1</div><h3>Phá băng &amp; Đặt bối cảnh</h3><p>Xóa phòng thủ.</p><div class="ex"><b>Mẹo:</b> Pitch first cho Senior/Hunter; Pitch last cho Junior.</div></div>
+    <div class="step"><div class="n">2</div><h3>Ánh xạ chuyên môn</h3><p>Yêu cầu vẽ lại bức tranh công việc quá khứ, đóng khung từng vùng (Vận hành/Kế hoạch/Quản trị).</p></div>
+    <div class="step"><div class="n">3</div><h3>Đào sâu hành vi</h3><p>Đẩy áp lực để phá câu trả lời soạn sẵn; quan sát cách tổ chức dữ liệu.</p></div>
+    <div class="step"><div class="n">4</div><h3>Đánh giá văn hóa</h3><p>Hỏi về sự cố, động lực rời đi, kỳ vọng &rarr; tìm 'Bộ niềm tin'.</p></div>
+  </div>
+
+  <div class="sub">Nghệ thuật kiểm soát không gian</div>
+  <div class="two">
+    <div class="b"><div class="os">Plan A — Có bàn ngăn &nbsp;&#10007;</div><p>Tạo vách ngăn tâm lý, che giấu ngôn ngữ cơ thể ứng viên.</p></div>
+    <div class="a"><div class="os">Plan B — Không bàn &nbsp;&#10003;</div><p>Bộc lộ 100% sự chân thật; đọc được năng lượng &amp; nhịp điệu.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><h3>Quyền lực Ánh mắt</h3><p>Nhìn trực diện + im lặng có chủ đích ("You have to say something").</p></div>
+    <div class="card"><h3>Cắt lời có chủ đích</h3><p>"Chị hiểu rồi, ý em là…" để kiểm soát nhịp khi ứng viên lan man.</p></div>
+    <div class="card"><h3>Sức mạnh của Giấy bút</h3><p>Ghi chép tay phác chân dung + phát hiện mâu thuẫn; đổi nhịp để điều hướng cảm xúc.</p></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="sec"><div class="num">3</div><div class="tx"><span class="kicker">Mục 3</span><h2>Case Study — <span>Phỏng vấn TP Marketing (Quân, 1988)</span></h2><div class="lead">Bóc tách khác biệt giữa "người thực thi" xuất sắc và "người quản trị" thực thụ. Quân tốt nghiệp An toàn máy tính, chuyển Marketing, 4 năm khởi nghiệp startup video.</div></div></div>
+  <div class="sub">Ba "vòng lặp" thất bại cần nhận diện</div>
+  <div class="grid g3">
+    <div class="card red"><h3>Bẫy quy mô</h3><p>Chỉ tuyển người nhà/cháu chắt, không dám tuyển chuyên gia &rarr; không thể scale-up.</p></div>
+    <div class="card red"><h3>Đổ lỗi ngoại cảnh</h3><p>Khi startup thất bại, đổ cho AI, dịch bệnh, thị trường thay vì năng lực quản trị.</p></div>
+    <div class="card red"><h3>Thiếu hạ tầng quản trị</h3><p>Giỏi kỹ thuật quay dựng nhưng không biết chính sách phúc lợi, Budgeting, kế hoạch chiến lược.</p></div>
+  </div>
+  <div class="sub">Phân tích tư duy — Input · Data · Output</div>
+  <div class="chain">
+    <div class="oc"><span class="os">Input</span><p>Nhà tuyển dụng đưa ra vấn đề</p></div><div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Data</span><p>Quân có dữ liệu nhưng không biết sắp vào "ngăn kéo" tư duy</p></div><div class="arr">&rarr;</div>
+    <div class="oc red"><span class="os">Output</span><p>Chỉ kể chuyện (storytelling), không có giải pháp cấu trúc &rarr; dừng ở tầng Doer</p></div>
+  </div>
+  <div class="sub">Ma trận chẩn đoán hành vi — Tín hiệu &rarr; Giải mã</div>
+  <div class="scroll">
+    <table class="tbl">
+      <tr><th>Tín hiệu</th><th>Giải mã</th></tr>
+      <tr><td class="a">"Đổ lỗi thị trường / Covid / AI"</td><td>Thiếu linh hoạt, sức ì lớn, không có DNA sáng tạo &amp; thích nghi của một Marketing Head.</td></tr>
+      <tr><td class="a">"Trả lời dàn trải, đi từ chi tiết vụn vặt"</td><td>Năng lực tư duy hệ thống yếu; cognitive processing chưa đạt tầm quản lý.</td></tr>
+      <tr><td class="a">"Năng lượng tĩnh, motion đều, ngôn ngữ cơ thể không đổi"</td><td>Thiếu aura/charisma, không có khả năng truyền cảm hứng &amp; dẫn dắt đội ngũ lớn.</td></tr>
+    </table>
+  </div>
+  <div class="note"><b>"Trần lãnh đạo":</b> lãnh đạo là trần nhà của tổ chức. Nếu Quân làm Trưởng phòng với năng lực hiện tại, anh ta sẽ thành cái trần thấp, kìm hãm toàn bộ đội Marketing bên dưới.</div>
+
+  <!-- 4 -->
+  <div class="sec"><div class="num">4</div><div class="tx"><span class="kicker">Mục 4</span><h2>Phỏng vấn Nâng cao &amp; <span>Tâm thế Nhà Tuyển dụng</span></h2><div class="lead">Ở cấp cao, phỏng vấn là cuộc đấu trí về năng lượng và sự vững chãi nội tại.</div></div></div>
+  <div class="two">
+    <div class="b"><div class="os">Stress Interview</div><p>Câu hỏi thách thức trực diện ("7 năm kinh nghiệm mà tư duy chỉ dừng ở mức này sao?") để kiểm tra giới hạn chịu đựng.</p><div class="sig"><b>Lưu ý:</b> phải xoa dịu &amp; giải thích bối cảnh sau để bảo vệ thương hiệu tuyển dụng.</div></div>
+    <div class="a"><div class="os">"Tù binh" Interview</div><p>Thiết lập bối cảnh chờ đợi (vd chờ 1 tiếng) để quan sát thái độ, sự kiên nhẫn, cách tương tác khi không bị giám sát.</p></div>
+  </div>
+  <div class="sub">Ba năng lực lõi của người phỏng vấn</div>
+  <div class="grid g3">
+    <div class="card"><h3>Quản trị Aura</h3><p>Vững chãi nội tại, không bị lấn át bởi ứng viên ngoại hình/thần thái mạnh.</p></div>
+    <div class="card"><h3>Kiểm soát Motion</h3><p>Nhận diện thay đổi năng lượng qua tư thế, cách gõ cửa; chủ động điều tiết nhịp.</p></div>
+    <div class="card"><h3>Drilling Down</h3><p>Bóc từng lớp "củ hành" bằng câu hỏi bằng chứng số liệu đến khi chạm sự thật cuối.</p></div>
+  </div>
+  <div class="sub">Bánh đà Nhân tài (Flywheel)</div>
+  <div class="chain">
+    <div class="oc"><span class="os">Hire for Capacity</span><p>Dùng "Mô hình Củ hành" tuyển người có DNA linh hoạt &amp; đói khát phát triển</p></div><div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Train for Capability</span><p>Đưa vào LMS/Gitiho lấp đầy khoảng trống kỹ năng</p></div><div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Assess &amp; Reward</span><p>Tháp Gamification + Review Lương, giữ người làm thật</p></div><div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Elevate the System</span><p>Sáng kiến nâng chuẩn toàn công ty, hút thế hệ tiếp theo</p></div>
+  </div>
+  <div class="note"><b>Giới hạn tối thượng:</b> "Không thể tuyển dụng hay phát triển đội ngũ vượt quá năng lực nhận thức &amp; giới hạn quản trị của chính mình." Bước đầu để có đội xuất sắc là nâng cấp năng lực của Lãnh đạo &amp; HR. "Làm đúng ngay từ đầu" là triết lý rẻ nhất trong quản trị.</div>
+  <div class="end">
+    <div class="os">Xây dựng đội ngũ là một HỆ THỐNG,<br>không phải một SỰ KIỆN</div>
+    <p>Vận hành kỷ luật · Chẩn đoán liên tục · Nâng cấp không ngừng</p>
+  </div>
+
+  <div class="nav" style="margin-top:26px"><a class="home" href="ban-do-tong.html">&larr; Về Bản đồ tổng</a><a href="buoi-3.html">&#9664; Buổi 3</a></div>
+  <footer><span class="b">XLEADER ACADEMY</span><span>Buổi 4 — Đào tạo &amp; Kỹ thuật Phỏng vấn Cao cấp</span><span>Tư duy Quản trị gốc</span></footer>
+</div>
+</body>
+</html>

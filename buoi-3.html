@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 3 — Hệ thống Lương/KPI &amp; Đánh giá Nhân tài | XLEADER ACADEMY</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C22620;--gold:#D4AF37;--ink:#1A1A1A;--gray:#595959;--lgray:#F2F2F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Aptos Display','Segoe UI',Arial,sans-serif;background:#fff;color:var(--ink);padding:0 0 40px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+h1,h2,h3,.os{font-family:'Oswald',sans-serif}
+.hero{background:linear-gradient(135deg,#A81E19,var(--red) 55%,#D93832);color:#fff;padding:30px 0 26px;margin-bottom:18px}
+.hero .brand{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-family:'Oswald';font-weight:600;margin-bottom:8px}
+.hero .htag{display:inline-block;font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 11px;margin-bottom:10px}
+.hero h1{font-size:29px;font-weight:700;text-transform:uppercase;line-height:1.2}
+.hero h1 span{color:var(--gold);font-size:14px;display:block;letter-spacing:.16em;margin-bottom:5px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.nav a{font-family:'Oswald';font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:7px 12px;text-decoration:none}
+.nav a:hover{background:var(--red);color:#fff}
+.nav a.home{background:var(--ink);border-color:var(--ink);color:#fff}
+.sec{display:flex;gap:15px;align-items:flex-start;margin:44px 0 14px;padding-top:20px;border-top:3px solid var(--ink)}
+.sec .num{flex:none;width:50px;height:50px;background:var(--red);color:#fff;font-family:'Oswald';font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec .tx{flex:1;padding-top:1px}
+.sec .kicker{font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px}
+.sec h2{font-size:25px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.14}
+.sec h2 span{color:var(--red)}
+.sec .lead{font-size:13px;color:var(--gray);margin-top:8px;line-height:1.55;max-width:920px}
+.sub{font-family:'Oswald';font-size:15.5px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);border-left:5px solid var(--gold);background:var(--lgray);padding:8px 14px;margin:20px 0 11px}
+.banner{background:var(--ink);color:#fff;padding:18px 22px;border-left:6px solid var(--gold)}
+.banner .os{font-family:'Oswald';font-size:17px;font-weight:600;text-transform:uppercase;color:var(--gold);line-height:1.3}
+.banner p{font-size:13px;color:rgba(255,255,255,.9);margin-top:6px;line-height:1.6}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid #E2E2E2;border-top:4px solid var(--gold);padding:13px 15px;background:#fff}
+.card.red{border-top-color:var(--red)}
+.card h3{font-size:14px;font-weight:600;text-transform:uppercase;color:var(--red);line-height:1.3}
+.card .role{display:inline-block;font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px;margin:7px 0}
+.card .role.gold{background:var(--gold);color:var(--ink)}
+.card p{font-size:12.4px;color:var(--gray);line-height:1.5}
+.card .sig{margin-top:7px;padding-top:7px;border-top:1px dashed #E2E2E2;font-size:11.8px;color:var(--ink);line-height:1.5}
+.card .sig b{color:var(--red)}.card .sig .l{font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.bignum{display:flex;gap:12px;flex-wrap:wrap}
+.bignum .oc{flex:1;min-width:160px;border:1px solid #E2E2E2;border-bottom:5px solid var(--gold);padding:14px 14px}
+.bignum .oc .big{font-family:'Oswald';font-size:36px;font-weight:700;color:var(--red);line-height:1;text-align:center}
+.bignum .oc .t{font-family:'Oswald';font-size:13px;font-weight:600;text-transform:uppercase;color:var(--ink);margin-top:6px;text-align:center}
+.bignum .oc p{font-size:11.6px;color:var(--gray);margin-top:6px;line-height:1.45}
+.pay{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pay div{flex:1;min-width:220px;border:1px solid #E2E2E2;padding:13px 16px;border-left:5px solid var(--red)}
+.pay div.p1{border-left-color:var(--gold)}
+.pay .os{font-family:'Oswald';font-size:14px;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.pay .os b{color:var(--red);font-size:20px}
+.pay p{font-size:12px;color:var(--gray);margin-top:5px;line-height:1.5}
+.chain{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.chain .oc{flex:1;min-width:135px;border:1px solid #E2E2E2;border-bottom:4px solid var(--gold);padding:12px 11px}
+.chain .oc.red{border-bottom-color:var(--red)}
+.chain .oc .os{font-family:'Oswald';font-size:13px;font-weight:600;text-transform:uppercase;color:var(--red);text-align:center;display:block}
+.chain .oc p{font-size:11.5px;color:var(--gray);margin-top:5px;line-height:1.42}
+.chain .arr{display:flex;align-items:center;font-size:22px;color:var(--gold);font-weight:700}
+.seat{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:auto auto auto;gap:10px;align-items:center;text-align:center}
+.seat .sat{border:1px solid #E2E2E2;border-top:4px solid var(--gold);padding:11px;background:#fff}
+.seat .sat .os{font-family:'Oswald';font-size:13px;font-weight:600;text-transform:uppercase;color:var(--red)}
+.seat .sat p{font-size:11.3px;color:var(--gray);margin-top:3px;line-height:1.4}
+.seat .core{background:linear-gradient(150deg,#A81E19,var(--red));color:#fff;padding:20px 14px}
+.seat .core .os{font-family:'Oswald';font-size:16px;font-weight:700;text-transform:uppercase;color:var(--gold);line-height:1.2}
+.seat .core p{font-size:11.6px;color:rgba(255,255,255,.9);margin-top:5px;line-height:1.4}
+.seat .c-top{grid-column:2;grid-row:1}.seat .c-left{grid-column:1;grid-row:2}.seat .c-core{grid-column:2;grid-row:2}.seat .c-right{grid-column:3;grid-row:2}.seat .c-bot{grid-column:2;grid-row:3}
+.bal{display:flex;gap:12px;flex-wrap:wrap}
+.bal div{flex:1;min-width:230px;padding:14px 16px;border:1px solid #E2E2E2}
+.bal .imm{border-left:5px solid var(--ink);background:var(--lgray)}
+.bal .mal{border-left:5px solid var(--gold);background:#FBF6E4}
+.bal .os{font-family:'Oswald';font-size:14px;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.bal .tagx{font-family:'Oswald';font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-top:2px}
+.bal p{font-size:12.2px;color:var(--gray);margin-top:6px;line-height:1.55}
+.bal .sig{margin-top:6px;font-size:11.6px;color:var(--ink);line-height:1.5}.bal .sig b{color:var(--red)}
+.layer{display:grid;grid-template-columns:190px 1fr;gap:18px;margin-bottom:4px;align-items:start}
+.layer-tag{border-left:6px solid var(--gold);padding:11px 14px;background:var(--lgray)}
+.layer-tag .no{font-family:'Oswald';font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.layer-tag h3{font-size:16px;font-weight:600;text-transform:uppercase;line-height:1.22;margin-top:3px;color:var(--ink)}
+.layer-tag .subt{font-size:11.8px;color:var(--gray);margin-top:6px;line-height:1.45}
+.connector{display:grid;grid-template-columns:190px 1fr;gap:18px;margin:8px 0 12px}
+.connector .line{display:flex;align-items:center;gap:12px;justify-content:center}
+.connector .arrow{font-size:22px;color:var(--gold);font-weight:700}
+.connector .lbl{font-family:'Oswald';font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);background:var(--lgray);padding:5px 15px}
+.fitbox{border:1px solid #E2E2E2;padding:15px 16px;background:#fff;border-top:4px solid var(--red)}
+.fits{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.fit{background:linear-gradient(160deg,#A81E19,var(--red));color:#fff;padding:12px 13px}
+.fit .os{font-family:'Oswald';font-size:13.5px;font-weight:600;text-transform:uppercase;color:var(--gold)}
+.fit p{font-size:11.6px;color:rgba(255,255,255,.94);margin-top:5px;line-height:1.45}
+.fit .q{font-size:11px;color:var(--gold);margin-top:6px;line-height:1.4;font-style:italic}
+.steps{display:grid;gap:0}
+.steps.s3{grid-template-columns:repeat(3,1fr)}.steps.s4{grid-template-columns:repeat(4,1fr)}
+.step{position:relative;border:1px solid #E2E2E2;padding:14px 15px;background:#fff}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;transform:translateY(-50%) rotate(45deg);width:16px;height:16px;background:var(--gold);z-index:2}
+.step .n{font-family:'Oswald';font-size:24px;font-weight:700;color:var(--gold);line-height:1}
+.step h3{font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--ink);margin:7px 0 5px;line-height:1.25}
+.step p{font-size:11.5px;color:var(--gray);line-height:1.48}
+.step .ex{margin-top:5px;font-size:11px;color:var(--ink);line-height:1.45}.step .ex b{color:var(--red)}
+.note{border-left:5px solid var(--gold);background:#FBF6E4;padding:11px 15px;margin:10px 0;font-size:12.8px;color:var(--ink);line-height:1.6}
+.note b{color:var(--red)}
+.warn{border-left:5px solid var(--red);background:#FCF3F2;padding:10px 14px;margin:9px 0;font-size:12.6px;color:var(--ink);line-height:1.55}
+.warn b{color:var(--red);text-transform:uppercase;font-family:'Oswald';font-size:11px;letter-spacing:.06em}
+footer{margin-top:34px;border-top:1px solid #E2E2E2;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-family:'Oswald';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+footer .b{color:var(--red);font-weight:600}
+@media(max-width:860px){.g4,.g3,.fits,.steps.s3,.steps.s4{grid-template-columns:1fr 1fr}.layer,.connector{grid-template-columns:1fr}.connector .line{justify-content:flex-start}.seat{grid-template-columns:1fr}.seat .c-top,.seat .c-left,.seat .c-core,.seat .c-right,.seat .c-bot{grid-column:1}.hero h1{font-size:23px}.sec h2{font-size:21px}}
+@media(max-width:520px){.g4,.g3,.g2,.fits,.steps.s3,.steps.s4{grid-template-columns:1fr}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav{display:none}.step:not(:last-child)::after{display:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="brand">XLEADER ACADEMY</div>
+  <span class="htag">Buổi 3 · Hệ thống</span>
+  <h1><span>Thương hiệu Tuyển dụng &amp; Chiêu mộ Right Person</span>Hệ thống Lương/KPI &amp; Đánh giá Nhân tài</h1>
+</div></div>
+
+<div class="wrap">
+  <div class="nav"><a class="home" href="ban-do-tong.html">&larr; Bản đồ tổng</a><a href="buoi-2.html">&#9664; Buổi 2</a><a href="buoi-4.html">Buổi 4 &rarr;</a></div>
+
+  <div class="sec"><div class="num">1</div><div class="tx"><span class="kicker">Mục 1</span><h2>Tư duy <span>System First</span></h2><div class="lead">Quản trị "dựa trên con người" dẫn đến cảm tính và thiếu ổn định. Một CHRO chiến lược đặt hệ thống lên trước.</div></div></div>
+  <div class="banner">
+    <div class="os">Hệ thống đi trước — giải phóng lãnh đạo</div>
+    <p>Dựng "bộ khung xương" để doanh nghiệp tự vận hành, thoát phụ thuộc cá nhân "ngôi sao" và lối điều hành đối phó. Khi luật chơi về lương &amp; tiêu chuẩn tuyển dụng minh bạch, lãnh đạo được giải phóng khỏi sự vụ để tập trung chiến lược. Chuyển từ <b style="color:#fff">xử lý sự vụ</b> sang <b style="color:var(--gold)">thiết kế luật chơi</b> — nguyên tắc nền: <b style="color:var(--gold)">không phạt lương, chỉ điều chỉnh thu nhập theo hiệu suất &amp; ý thức</b>.</p>
+  </div>
+
+  <div class="sec"><div class="num">2</div><div class="tx"><span class="kicker">Mục 2</span><h2>Lương 3P &amp; <span>KPI Kim cương</span></h2><div class="lead">"Lương không phải chi phí — lương là khoản đầu tư vào hiệu suất." Tách thu nhập thành hai phần, phần thưởng gắn bộ chỉ tiêu 100 điểm để vừa tạo động lực vừa công bằng.</div></div></div>
+  <div class="pay">
+    <div class="p1"><div class="os">P1 — Lương vị trí <b>7tr</b></div><p>Phần đảm bảo, cố định theo vị trí — giúp nhân sự an tâm về mức sàn thu nhập.</p></div>
+    <div><div class="os">P2 — Lương hiệu suất <b>7tr</b></div><p>Phần biến đổi theo tổng điểm KPI hàng tháng (ví dụ ngân sách 14tr = 7 + 7). Đây là đòn bẩy tạo động lực.</p></div>
+  </div>
+  <div class="bignum">
+    <div class="oc"><div class="big">50%</div><div class="t">Công việc</div><p><b>Đo:</b> KPI Output, Deadline, Chất lượng — kết quả đầu ra thực tế, phần quan trọng nhất.</p></div>
+    <div class="oc"><div class="big">30%</div><div class="t">Ý thức</div><p><b>Đo:</b> kỷ luật, đi muộn/về sớm, tuân thủ quy định. Đây cũng là nơi ghi nhận lỗi vi phạm.</p></div>
+    <div class="oc"><div class="big">20%</div><div class="t">Học tập</div><p><b>Đo:</b> số giờ học/dạy, đào tạo nội bộ, cập nhật kiến thức — đảm bảo năng lực liên tục nâng cấp.</p></div>
+  </div>
+  <div class="note"><b>Cách quy đổi ra thưởng:</b> nhân viên đạt 90 điểm Công việc, 100 Học tập, 100 Ý thức &rarr; (90&times;50%)+(100&times;20%)+(100&times;30%) = <b>95 điểm</b> &rarr; gióng sang thang tỷ lệ để quyết % của 7tr P2 được nhận (ví dụ 95% hoặc 100% tùy quy định).</div>
+  <div class="warn"><b>Sai lầm thường gặp</b> &nbsp;Trừ thẳng vào lương cứng &rarr; rủi ro pháp lý (nhân viên "kiện bằng mồm") và chống đối ngầm. <b>Cách đúng:</b> dùng hệ thống đơn từ tự động (phần mềm "Lắc") ghi lỗi vi phạm thành điểm trừ vào <b>KPI Ý thức</b>. Nhân viên tự hiểu thu nhập giảm là do <i>họ không đạt chỉ tiêu ý thức</i>, chứ không phải sếp "phạt".</div>
+
+  <div class="sec"><div class="num">3</div><div class="tx"><span class="kicker">Mục 3</span><h2>Case "Bẫy Doanh thu" — <span>Vòng nghịch lý KPI</span></h2><div class="lead">Nhân sự chuyên môn cao (bác sĩ) rất "smart" khi lách luật. Khi tăng lương 15&rarr;17 triệu và KPI 100&rarr;130 bệnh nhân/ngày, họ rút thời gian tái khám từ 7 ngày xuống 2 ngày để chạy đủ số lượng.</div></div></div>
+  <div class="chain">
+    <div class="oc red"><span class="os">Áp mục tiêu thô</span><p>Tăng KPI số lượng (100&rarr;130 bệnh nhân/ngày) để tối ưu doanh thu.</p></div>
+    <div class="arr">&rarr;</div>
+    <div class="oc red"><span class="os">Nhân sự lách luật</span><p>Bác sĩ ép bệnh nhân cũ tái khám sau 2 ngày thay vì 1 tuần để đủ đầu người.</p></div>
+    <div class="arr">&rarr;</div>
+    <div class="oc red"><span class="os">Chất lượng suy giảm</span><p>Vận hành tăng ảo, doanh thu thực không đổi, bệnh nhân mệt mỏi, uy tín dài hạn tổn hại.</p></div>
+    <div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Vá lỗi hệ thống</span><p>Đổi chính sách "tái khám không thu tiền" &rarr; triệt tiêu động cơ trục lợi, bác sĩ tự dừng lách.</p></div>
+  </div>
+  <div class="note"><b>Kỹ thuật giám sát — "Thám tử tư":</b> dùng bệnh nhân giả/khách hàng bí mật kết hợp dữ liệu CRM để phát hiện sai phạm quy trình thực tế. <b>Bài học cốt lõi:</b> đo sai thước đo thì người thông minh sẽ luôn đánh lừa hệ thống — phải <b>đo cả Khối lượng lẫn Chất lượng</b>, và lãnh đạo phải sở hữu hệ thống dữ liệu để nhận diện bất thường ngay lập tức.</div>
+
+  <div class="sec"><div class="num">4</div><div class="tx"><span class="kicker">Mục 4</span><h2>Triết lý "Cái Ghế" — <span>Contextual Fit</span></h2><div class="lead">Tuyển dụng không phải tìm người giỏi nhất, mà tìm người phù hợp nhất với bối cảnh. Một "chiếc ghế" không tồn tại biệt lập — nó nằm trong hệ sinh thái 360 độ. Đừng chỉ đánh giá ứng viên, hãy đánh giá cách họ tương tác với toàn bộ hệ sinh thái đó.</div></div></div>
+  <div class="seat">
+    <div class="sat c-top"><div class="os">Văn hóa</div><p>Hệ giá trị &amp; nguyên tắc hành xử chung của tổ chức.</p></div>
+    <div class="sat c-left"><div class="os">Môi trường</div><p>Điều kiện, cơ chế vận hành thực tế nơi ứng viên làm.</p></div>
+    <div class="core c-core"><div class="os">Chiếc Ghế<br>&amp; Bối cảnh</div><p>Vị trí + toàn bộ hệ sinh thái bao quanh. Đánh giá độ khớp 360 độ, không chỉ năng lực.</p></div>
+    <div class="sat c-right"><div class="os">Lãnh đạo</div><p>Phong cách quản lý &amp; kỳ vọng của người sếp trực tiếp.</p></div>
+    <div class="sat c-bot"><div class="os">Đội ngũ</div><p>Nhóm sẽ làm việc cùng hàng ngày, cần bổ khuyết &amp; hòa nhập.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:13px">
+    <div class="card red"><h3>Best Fit</h3><div class="role">Khớp hoàn hảo</div><p>Khớp cả năng lực lẫn hệ giá trị.</p><div class="sig"><span class="l">Dấu hiệu</span> &nbsp;Vừa làm được việc, vừa cùng "tần số" giá trị — gắn bó bền.</div></div>
+    <div class="card red"><h3>Over Qualify</h3><div class="role">Thừa năng lực</div><p>Giỏi hơn yêu cầu vị trí.</p><div class="sig"><span class="l">Dấu hiệu</span> &nbsp;Coi doanh nghiệp là "trạm dừng chân", ra đi ngay khi thấy "cái ghế" quá hẹp.</div></div>
+    <div class="card red"><h3>Under / Misqualify</h3><div class="role">Thiếu / Lệch</div><p>Thiếu năng lực hoặc lệch giá trị.</p><div class="sig"><span class="l">Nguy nhất</span> &nbsp;Lệch sự chính trực — rủi ro phá hủy hệ thống, phải loại.</div></div>
+  </div>
+  <div class="sub">Nghịch lý Năng lực &amp; Ý chí (Skill vs Will)</div>
+  <div class="bal">
+    <div class="imm"><div class="os">Immovable<span class="tagx">Không thỏa hiệp khi tuyển</span></div><p>Giá trị cốt lõi · Tính cách · Thái độ — hình thành qua hàng chục năm.</p><div class="sig"><b>Vì sao:</b> "Không thể dạy một người trở nên chính trực." Đây là phần <b>gốc</b>, phải đúng ngay từ đầu.</div></div>
+    <div class="mal"><div class="os">Malleable<span class="tagx">Uốn nắn được</span></div><p>Kiến thức &amp; Kỹ năng — dễ đào tạo, bù đắp qua công việc thực tế.</p><div class="sig"><b>Linh hoạt:</b> có thể hạ tiêu chuẩn kỹ năng khi tuyển <i>nếu phần gốc (Will) đủ tốt</i>.</div></div>
+  </div>
+  <div class="note"><b>Nguyên lý Dự báo Quá khứ:</b> tổ hợp hành vi lặp đi lặp lại trong quá khứ là dữ liệu đáng tin cậy nhất để dự báo tương lai. Mọi quyết định tuyển dụng thực chất là một "đặt cược" vào dự báo. Vì thế: <b>ngừng hỏi ứng viên SẼ làm gì — hãy buộc họ chứng minh ĐÃ làm gì</b> (câu hỏi: "Bạn đã làm việc đó như thế nào, kết quả ra sao?").</div>
+
+  <div class="sec"><div class="num">5</div><div class="tx"><span class="kicker">Mục 5 · Bản đồ toàn cảnh ứng viên</span><h2>Bóc hành <span>4 tầng chân dung</span></h2><div class="lead">Hành vi hiện tại chỉ là bề nổi của tảng băng. Muốn dự báo tương lai phải bóc từng lớp ẩn giấu bên trong, theo trục thời gian &amp; độ khả biến. Thu thập Fact &amp; Figure đa giác quan: lời nói (verbal) + phi ngôn từ (cách format file, ánh mắt, năng lượng).</div></div></div>
+
+  <div class="layer">
+    <div class="layer-tag"><div class="no">Tầng 1</div><h3>Gốc rễ (Nếp Gen)</h3><div class="subt">Bộ gen quá khứ: hình thành trước khi gặp tổ chức, gần như không đổi bằng khóa đào tạo ngắn. Phần chìm nhưng dự báo mạnh nhất — càng vị trí cao càng phải đào sâu.</div></div>
+    <div class="grid g4">
+      <div class="card"><h3>Gia đình gốc</h3><div class="role gold">Family</div><p>Nền nếp, hình mẫu cha mẹ, hoàn cảnh kinh tế tuổi thơ.</p><div class="sig"><span class="l">Hình thành</span> &nbsp;Đạo đức làm việc, quan hệ với tiền &amp; quyền lực, sức chịu áp lực.</div></div>
+      <div class="card"><h3>Môi trường học tập</h3><div class="role gold">Education</div><p>Trường lớp, người thầy ảnh hưởng nhất, cách vượt khó khi học.</p><div class="sig"><span class="l">Hình thành</span> &nbsp;Kỷ luật tư duy, cách học, chuẩn mực chất lượng.</div></div>
+      <div class="card"><h3>Tính cách</h3><div class="role gold">Character</div><p>Khuynh hướng ổn định: tận tâm, chính trực, bền bỉ.</p><div class="sig"><span class="l">Tín hiệu</span> &nbsp;Phản ứng khi thất bại, khi xung đột, khi không ai giám sát.</div></div>
+      <div class="card"><h3>Lịch sử công việc</h3><div class="role gold">History</div><p>Pattern hành vi đã kiểm chứng qua từng công ty.</p><div class="sig"><span class="l">Tín hiệu</span> &nbsp;Lý do rời đi lặp lại, điều thích nhất lặp lại, quan hệ với sếp cũ.</div></div>
+    </div>
+  </div>
+  <div class="connector"><div></div><div class="line"><span class="arrow">&darr;</span><span class="lbl">Sinh ra</span><span class="arrow">&darr;</span></div></div>
+
+  <div class="layer">
+    <div class="layer-tag"><div class="no">Tầng 2</div><h3>Hệ điều hành Nội tâm</h3><div class="subt">Bốn mảnh khai vấn (Inner OS): sản phẩm của Tầng 1, vận hành ở hiện tại và hướng về tương lai. Khai thác bằng coaching conversation, chấm đèn từng mảnh.</div></div>
+    <div class="grid g4">
+      <div class="card red"><h3>Tầm nhìn (Vision)</h3><div class="role">Lực kéo · Pull</div><p>Bức tranh tương lai: vai trò, thu nhập, cách làm việc, mục tiêu 3–5 năm.</p><div class="sig"><span class="l">Quyết định</span> &nbsp;Công ty có nằm trên đường đi của họ không.</div></div>
+      <div class="card red"><h3>Điểm đau (Pain)</h3><div class="role">Lực đẩy · Push</div><p>Trở ngại, bức xúc hiện tại — năng lượng của sự thay đổi.</p><div class="sig"><span class="l">Quyết định</span> &nbsp;Vì sao họ rời chỗ cũ; rủi ro bị counter-offer giữ lại.</div></div>
+      <div class="card red"><h3>Giá trị (Values)</h3><div class="role">Bộ lọc · Anchored</div><p>Nguyên tắc vận hành bên trong, điều không nhân nhượng.</p><div class="sig"><span class="l">Quyết định</span> &nbsp;Hai bên có thực sự hợp nhau không.</div></div>
+      <div class="card red"><h3>Môi trường (Environment)</h3><div class="role">Điều kiện · Bounding</div><p>Điều kiện bắt buộc để năng lực chuyển thành kết quả.</p><div class="sig"><span class="l">Quyết định</span> &nbsp;Họ có phát huy được ở chỗ mình không.</div></div>
+    </div>
+  </div>
+  <div class="connector"><div></div><div class="line"><span class="arrow">&darr;</span><span class="lbl">Gặp gỡ tổ chức</span><span class="arrow">&darr;</span></div></div>
+
+  <div class="layer">
+    <div class="layer-tag"><div class="no">Tầng 3</div><h3>Khớp nối 4-P Fit</h3><div class="subt">Soi con người vào thực tế tổ chức (công việc, sếp, đội ngũ, văn hóa). Thiếu 1 trong 4 mảnh ghép &rarr; rủi ro đứt gãy hệ thống, bất kể năng lực cá nhân xuất sắc đến đâu.</div></div>
+    <div class="fitbox">
+      <div class="fits">
+        <div class="fit"><div class="os">P-O Fit</div><p>Khớp giá trị &amp; văn hóa tổ chức.</p><div class="q">Person – Organization</div></div>
+        <div class="fit"><div class="os">P-J Fit</div><p>Động lực &amp; năng lực khớp thiết kế công việc thực tế.</p><div class="q">Person – Job</div></div>
+        <div class="fit"><div class="os">P-Leader Fit</div><p>Khớp phong cách &amp; kỳ vọng của sếp trực tiếp.</p><div class="q">Person – Supervisor</div></div>
+        <div class="fit"><div class="os">P-Team Fit</div><p>Bổ khuyết &amp; hòa nhập đội ngũ 360 độ.</p><div class="q">Person – Group</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="connector"><div></div><div class="line"><span class="arrow">&darr;</span><span class="lbl">Tạo ra</span><span class="arrow">&darr;</span></div></div>
+
+  <div class="layer">
+    <div class="layer-tag"><div class="no">Đầu ra</div><h3>Chuỗi kết quả</h3><div class="subt">Chuỗi nhân quả: mức độ khớp quyết định hành vi, hành vi tạo hiệu suất, hiệu suất được nuôi dưỡng thành sự gắn kết lâu dài.</div></div>
+    <div class="chain">
+      <div class="oc"><span class="os">Mức độ Fit</span><p>Tổng hợp 4 loại khớp nối phía trên.</p></div><div class="arr">&rarr;</div>
+      <div class="oc"><span class="os">Hành vi</span><p>Cách hành xử hàng ngày trong tổ chức.</p></div><div class="arr">&rarr;</div>
+      <div class="oc"><span class="os">Hiệu suất</span><p>Kết quả tạo ra, đặc biệt ở vai trò phức tạp cao.</p></div><div class="arr">&rarr;</div>
+      <div class="oc"><span class="os">Gắn kết</span><p>Ở lại, cống hiến, lan tỏa giá trị.</p></div>
+    </div>
+  </div>
+
+  <div class="sub">Kỹ thuật hỏi 3 cấp độ theo cấp bậc ứng viên</div>
+  <div class="steps s3">
+    <div class="step"><div class="n">1</div><h3>Information — Junior</h3><p>Khả năng liệt kê dữ kiện, kể lại quy trình cũ. Dấu hiệu tư duy thực thi cơ bản.</p><div class="ex"><b>Hỏi:</b> "Quy trình tuyển dụng ở công ty cũ của em có mấy bước?"</div></div>
+    <div class="step"><div class="n">2</div><h3>Processing — Senior</h3><p>Khả năng xử lý &amp; phân tích vấn đề, nhìn ra điểm nghẽn. Dấu hiệu tư duy quản lý.</p><div class="ex"><b>Hỏi:</b> "Trong quy trình đó, 3 điểm tắc nghẽn lớn nhất em gặp là gì?"</div></div>
+    <div class="step"><div class="n">3</div><h3>Solution — Manager</h3><p>Khả năng chuyển hóa dữ liệu vào bối cảnh mới. Dấu hiệu tư duy chiến lược &amp; lãnh đạo.</p><div class="ex"><b>Hỏi:</b> "Nếu áp dụng cho công ty tôi, 3 hành động đầu tiên em sẽ thay đổi?"</div></div>
+  </div>
+  <div class="note"><b>Đọc vị dữ liệu phi cấu trúc (tảng băng):</b> phần nổi là nội dung CV &amp; câu trả lời chuẩn bị sẵn (ngôn từ chải chuốt). Phần chìm mới tố cáo bản chất thực — cách đặt tên file CV &amp; format email, sự đúng giờ &amp; cách xử lý khi trễ hẹn, ngữ điệu/năng lượng/ngôn ngữ cơ thể, cách dùng ánh mắt khi gặp câu hỏi khó. <i>Ứng viên không nói mình cẩn thận hay cẩu thả — họ chứng minh qua cách đính kèm một file tài liệu.</i></div>
+  <div class="warn"><b>Ranh giới đạo đức Tầng 1</b> &nbsp;Hỏi về gia đình &amp; học tập như câu chuyện hình thành con người, tuyệt đối không như điều tra đời tư. Vùng cấm: tình trạng hôn nhân, kế hoạch sinh con, tôn giáo, sức khỏe. Nguyên tắc 80/20: vị trí càng cao càng đào Tầng 1; vị trí phổ thông tập trung Tầng 2 và P-J Fit là đủ.</div>
+
+  <div class="sec"><div class="num">6</div><div class="tx"><span class="kicker">Mục 6</span><h2>Công cụ Vận hành &amp; <span>4 điểm chạm</span></h2><div class="lead">HR không phải bộ phận "nhận hồ sơ" mà là "bộ lọc chiến lược" cho CEO: đồng bộ CV Pool từ link ứng tuyển vào Excel tổng, và gửi Manager bản phân tích sơ bộ (nhóm Senior/Junior, lưu ý thái độ) trước khi phỏng vấn.</div></div></div>
+  <div class="steps s4">
+    <div class="step"><div class="n">1</div><h3>Job Ad</h3><p>Vượt JD khô khan, cài thông điệp cốt lõi.</p><div class="ex"><b>Chốt:</b> "bán Why trước khi bán What".</div></div>
+    <div class="step"><div class="n">2</div><h3>Email &amp; Hotline</h3><p>Dùng domain công ty, hotline chuyên nghiệp.</p><div class="ex"><b>Chốt:</b> chấm dứt Gmail cá nhân.</div></div>
+    <div class="step"><div class="n">3</div><h3>Phone Screen</h3><p>Kịch bản thiết kế riêng; thái độ HR phản ánh văn hóa.</p><div class="ex"><b>Chốt:</b> mỗi cuộc gọi là một điểm chạm thương hiệu.</div></div>
+    <div class="step"><div class="n">4</div><h3>Deep Interview</h3><p>Hiring Manager là người "truyền giáo".</p><div class="ex"><b>Chốt:</b> giới thiệu bức tranh lớn trước khi hỏi.</div></div>
+  </div>
+  <div class="note"><b>Tiêu chuẩn "On-page to bring":</b> một ứng viên giỏi lộ ra qua việc format file Excel chuyên nghiệp — nhấn Ctrl+P là bản in phải đẹp, không tràn trang. Đây là một "Fact" quan trọng về tính kỷ luật &amp; sự tinh tế. <b>Hành trình Quyết định Kép:</b> phỏng vấn là trao đổi 2 chiều — kết quả phải là <b>Firm Decision</b> (Say YES firmly), loại bỏ tình trạng nhận việc rồi hủy phút chót.</div>
+
+  <div class="sec"><div class="num">7</div><div class="tx"><span class="kicker">Mục 7</span><h2>Xử lý Toxic &amp; <span>Ngôi sao Độc hại</span></h2><div class="lead">Trong SME, các nhóm chat riêng "không sếp" (Zalo/Messenger) thường là nơi lan truyền tiêu cực. Nguyên tắc tối thượng: hiệu suất của một cá nhân không bao giờ được phép lớn hơn sự sinh tồn của văn hóa tổ chức.</div></div></div>
+  <div class="grid g2">
+    <div class="card"><h3 style="color:var(--ink)">Vỏ bọc Hiệu suất</h3><p>Đạt 100% KPI liên tục, xử lý công việc độc lập xuất sắc, được lòng khách hàng — tổ chức có cảm giác "không thể thiếu họ".</p><div class="sig"><span class="l">Cạm bẫy</span> &nbsp;Chính cảm giác "không thể thiếu" khiến lãnh đạo do dự, dung túng.</div></div>
+    <div class="card red"><h3>Xói mòn Văn hóa (Shadow Empire)</h3><p>Lập vương quốc riêng, tạo các nhóm chat ẩn không có lãnh đạo để thao túng, lan truyền bất mãn và kéo bè phái.</p><div class="sig"><span class="l">Hệ quả</span> &nbsp;Ăn mòn niềm tin nội bộ nhanh hơn tốc độ họ tạo ra doanh thu.</div></div>
+  </div>
+  <div class="sub">Quy trình "Trảm tướng an toàn"</div>
+  <div class="steps s4">
+    <div class="step"><div class="n">1</div><h3>Đánh giá rủi ro</h3><p>Nhận diện chính xác mức độ phá hoại &amp; các lỗ hổng hệ thống nếu nhân sự này rời đi ngay lập tức.</p></div>
+    <div class="step"><div class="n">2</div><h3>Xây đội đặc nhiệm</h3><p>Âm thầm thiết lập nhóm Backup (Shadow Team), chuyển giao dần quyền lực, dữ liệu &amp; quy trình để sẵn sàng tiếp quản.</p></div>
+    <div class="step"><div class="n">3</div><h3>Khung tối hậu thư</h3><p>Thông điệp minh bạch: không thỏa hiệp với sai lệch văn hóa. Mở cơ hội thay đổi nhưng chuẩn bị sẵn phương án xấu nhất.</p></div>
+    <div class="step"><div class="n">4</div><h3>Rút lui gọn gàng</h3><p>Chấm dứt hợp đồng nhanh chóng, đúng pháp luật. Chấp nhận hy sinh hiệu suất ngắn hạn để bảo vệ hệ sinh thái dài hạn.</p></div>
+  </div>
+  <div class="sub">Kỷ nguyên 2.0 — khủng hoảng là cơ hội tái thiết</div>
+  <div class="steps s3">
+    <div class="step"><div class="n">1</div><h3>Acknowledge — Nhìn nhận</h3><p>Ban lãnh đạo thẳng thắn nhận trách nhiệm và xin lỗi vì đã thỏa hiệp hoặc tạo ra lỗ hổng văn hóa trong quá khứ.</p></div>
+    <div class="step"><div class="n">2</div><h3>Declare — Tuyên bố</h3><p>Chính thức công bố Version 2.0 của công ty — mốc dịch chuyển rõ ràng với bộ quy tắc tương tác mới, minh bạch, không vùng cấm.</p></div>
+    <div class="step"><div class="n">3</div><h3>Rebuild — Kiến tạo</h3><p>Từ hôm nay, tuyển dụng không chỉ lấp chỗ trống mà là kiến tạo lại bộ gen của tổ chức.</p></div>
+  </div>
+  <div class="note"><b>Behavior First, Mindset Later:</b> dùng luật lệ &amp; hệ thống (KPI Ý thức) nắn chỉnh hành vi trước, văn hóa sẽ theo sau. Luôn xây <b>Backup</b> đội kế cận để không bao giờ bị "nắm thóp" bởi bất kỳ ngôi sao nào. "Một hệ thống có văn hóa khỏe mạnh sẽ tự đào thải những tế bào lỗi."</div>
+
+  <div class="nav" style="margin-top:26px"><a class="home" href="ban-do-tong.html">&larr; Bản đồ tổng</a><a href="buoi-2.html">&#9664; Buổi 2</a><a href="buoi-4.html">Buổi 4: Đào tạo &amp; Phỏng vấn &rarr;</a></div>
+  <footer><span class="b">XLEADER ACADEMY</span><span>Buổi 3 — Hệ thống Lương/KPI &amp; Đánh giá Nhân tài</span><span>Tư duy Quản trị gốc</span></footer>
+</div>
+</body>
+</html>

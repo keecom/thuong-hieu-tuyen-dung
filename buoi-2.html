@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 2 — Triết lý FIT, Mật độ Nhân tài &amp; Thực thi EB | XLEADER ACADEMY</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C22620;--gold:#D4AF37;--ink:#1A1A1A;--gray:#595959;--lgray:#F2F2F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Aptos Display','Segoe UI',Arial,sans-serif;background:#fff;color:var(--ink);padding:0 0 40px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+h1,h2,h3,.os{font-family:'Oswald',sans-serif}
+.hero{background:linear-gradient(135deg,#A81E19,var(--red) 55%,#D93832);color:#fff;padding:30px 0 26px;margin-bottom:18px}
+.hero .brand{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-family:'Oswald';font-weight:600;margin-bottom:8px}
+.hero .htag{display:inline-block;font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 11px;margin-bottom:10px}
+.hero h1{font-size:29px;font-weight:700;text-transform:uppercase;line-height:1.2}
+.hero h1 span{color:var(--gold);font-size:14px;display:block;letter-spacing:.16em;margin-bottom:5px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.nav a{font-family:'Oswald';font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:7px 12px;text-decoration:none}
+.nav a:hover{background:var(--red);color:#fff}
+.nav a.home{background:var(--ink);border-color:var(--ink);color:#fff}
+.sec{display:flex;gap:15px;align-items:flex-start;margin:44px 0 14px;padding-top:20px;border-top:3px solid var(--ink)}
+.sec .num{flex:none;width:50px;height:50px;background:var(--red);color:#fff;font-family:'Oswald';font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec .tx{flex:1;padding-top:1px}
+.sec .kicker{font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px}
+.sec h2{font-size:25px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.14}
+.sec h2 span{color:var(--red)}
+.sec .lead{font-size:13px;color:var(--gray);margin-top:8px;line-height:1.55;max-width:920px}
+.sub{font-family:'Oswald';font-size:15.5px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);border-left:5px solid var(--gold);background:var(--lgray);padding:8px 14px;margin:20px 0 11px}
+.banner{background:var(--ink);color:#fff;padding:16px 20px;border-left:6px solid var(--gold)}
+.banner .os{font-family:'Oswald';font-size:16px;font-weight:600;text-transform:uppercase;color:var(--gold);line-height:1.3}
+.banner p{font-size:12.8px;color:rgba(255,255,255,.9);margin-top:5px;line-height:1.55}
+.formula{background:linear-gradient(150deg,#A81E19,var(--red));color:#fff;padding:18px 20px;text-align:center}
+.formula .os{font-family:'Oswald';font-size:16px;font-weight:600;color:var(--gold);line-height:1.4}
+.formula .os b{color:#fff}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid #E2E2E2;border-top:4px solid var(--gold);padding:13px 15px;background:#fff}
+.card.red{border-top-color:var(--red)}
+.card h3{font-size:14.5px;font-weight:600;text-transform:uppercase;color:var(--red);line-height:1.3}
+.card .role{display:inline-block;font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px;margin:7px 0}
+.card .role.gold{background:var(--gold);color:var(--ink)}
+.card p{font-size:12.4px;color:var(--gray);line-height:1.5}
+.card .sig{margin-top:7px;padding-top:7px;border-top:1px dashed #E2E2E2;font-size:11.8px;color:var(--ink);line-height:1.5}
+.card .sig b{color:var(--red)}.card .sig .l{font-family:'Oswald';font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.bignum{display:flex;gap:12px;flex-wrap:wrap}
+.bignum .oc{flex:1;min-width:150px;border:1px solid #E2E2E2;border-bottom:5px solid var(--gold);padding:14px}
+.bignum .oc .big{font-family:'Oswald';font-size:34px;font-weight:700;color:var(--red);line-height:1;text-align:center}
+.bignum .oc .t{font-family:'Oswald';font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--ink);margin-top:6px;text-align:center}
+.bignum .oc p{font-size:11.4px;color:var(--gray);margin-top:5px;line-height:1.42;text-align:center}
+.two{display:flex;gap:12px;flex-wrap:wrap}
+.two>div{flex:1;min-width:230px;border:1px solid #E2E2E2;padding:14px 16px}
+.two .a{border-left:5px solid var(--gold)}.two .b{border-left:5px solid var(--red)}
+.two .os{font-family:'Oswald';font-size:14.5px;font-weight:600;text-transform:uppercase;color:var(--ink)}
+.two p{font-size:12.2px;color:var(--gray);margin-top:6px;line-height:1.52}
+.two .sig{margin-top:6px;font-size:11.6px;color:var(--ink);line-height:1.48}.two .sig b{color:var(--red)}
+.chain{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.chain .oc{flex:1;min-width:135px;border:1px solid #E2E2E2;border-bottom:4px solid var(--gold);padding:12px 11px}
+.chain .oc.red{border-bottom-color:var(--red)}
+.chain .oc .os{font-family:'Oswald';font-size:12.5px;font-weight:600;text-transform:uppercase;color:var(--red);text-align:center;display:block}
+.chain .oc p{font-size:11.4px;color:var(--gray);margin-top:5px;line-height:1.42}
+.chain .arr{display:flex;align-items:center;font-size:22px;color:var(--gold);font-weight:700}
+.steps{display:grid;gap:0}
+.steps.s3{grid-template-columns:repeat(3,1fr)}.steps.s6{grid-template-columns:repeat(6,1fr)}
+.step{position:relative;border:1px solid #E2E2E2;padding:13px 14px;background:#fff}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;transform:translateY(-50%) rotate(45deg);width:16px;height:16px;background:var(--gold);z-index:2}
+.step .n{font-family:'Oswald';font-size:22px;font-weight:700;color:var(--gold);line-height:1}
+.step h3{font-size:12px;font-weight:600;text-transform:uppercase;color:var(--ink);margin:6px 0 5px;line-height:1.25}
+.step p{font-size:11.2px;color:var(--gray);line-height:1.45}
+.tbl{width:100%;border-collapse:collapse;font-size:12.6px}
+.tbl th,.tbl td{border:1px solid #E2E2E2;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.45}
+.tbl th{background:var(--ink);color:#fff;font-family:'Oswald';font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.03em}
+.tbl td.a{color:var(--red);font-weight:600;background:#FCF3F2;font-family:'Oswald';text-transform:uppercase;font-size:11.5px}
+.scroll{overflow-x:auto}
+.note{border-left:5px solid var(--gold);background:#FBF6E4;padding:11px 15px;margin:10px 0;font-size:12.7px;color:var(--ink);line-height:1.6}
+.note b{color:var(--red)}
+footer{margin-top:34px;border-top:1px solid #E2E2E2;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-family:'Oswald';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+footer .b{color:var(--red);font-weight:600}
+@media(max-width:860px){.g4,.g3,.steps.s3,.steps.s6{grid-template-columns:1fr 1fr}.hero h1{font-size:23px}.sec h2{font-size:21px}}
+@media(max-width:520px){.g4,.g3,.g2,.steps.s3,.steps.s6{grid-template-columns:1fr}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav{display:none}.step:not(:last-child)::after{display:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="brand">XLEADER ACADEMY</div>
+  <span class="htag">Buổi 2 · Tư duy</span>
+  <h1><span>Thương hiệu Tuyển dụng &amp; Chiêu mộ Right Person</span>Triết lý FIT, Mật độ Nhân tài &amp; Thực thi EB</h1>
+</div></div>
+
+<div class="wrap">
+  <div class="nav"><a class="home" href="ban-do-tong.html">&larr; Bản đồ tổng</a><a href="buoi-1.html">&#9664; Buổi 1</a><a href="buoi-3.html">Buổi 3 &rarr;</a></div>
+
+  <div class="sec"><div class="num">I</div><div class="tx"><span class="kicker">Mục I</span><h2>Triết lý <span>"Sự tương thích" (FIT)</span></h2><div class="lead">Bỏ lối đánh giá nhị nguyên "Giỏi/Kém — Tốt/Xấu". Một nhân tài chỉ thực sự là nhân tài khi đặt vào đúng hệ sinh thái nuôi dưỡng mô thức hành vi của họ.</div></div></div>
+  <div class="banner"><div class="os">FIT (Sự tương thích) &gt; Giỏi / Kém</div><p>Case giảng viên Thủy ứng tuyển doanh nghiệp Mỹ — một cuộc "giải mã" năng lực: 4 bài test, 3 cuộc trò chuyện chuyên sâu (tự ghi âm để Reflect), kết quả là báo cáo <b style="color:var(--gold)">17 trang</b> bóc tách Pattern hành vi &amp; tư duy.</p></div>
+  <div class="sub">Ba tiêu chí môi trường để ứng viên "Đạt" &amp; phát huy tối đa</div>
+  <div class="grid g3">
+    <div class="card"><h3>Non-politics</h3><p>Môi trường không chính trị — tập trung vào giá trị thực thay vì bè phái.</p></div>
+    <div class="card"><h3>Cấu trúc phẳng</h3><p>Không có cấp quản lý trung gian để tối ưu sự tự chủ.</p></div>
+    <div class="card"><h3>Cơ hội học tập</h3><p>Công việc phải mang tính thách thức và phát triển.</p></div>
+  </div>
+  <div class="note"><b>Thông điệp CEO:</b> Đừng tìm người giỏi nhất thị trường — hãy tìm người có "mô thức" khớp nhất với "chiếc ghế" &amp; văn hóa. Không tương thích, tuyển một ngôi sao chỉ là khởi đầu của một cuộc chia tay tốn kém.</div>
+
+  <div class="sec"><div class="num">II</div><div class="tx"><span class="kicker">Mục II</span><h2>Bối cảnh &amp; <span>"Thiên nga đen" AI</span></h2><div class="lead">Một nhà lãnh đạo sắc bén cần nhìn ra những Khoảng cách (Gaps) đang âm thầm phá hủy hiệu suất tổ chức.</div></div></div>
+  <div class="grid g3">
+    <div class="card red"><h3>Skill Gap</h3><div class="role">Năng lực</div><p>AI thay thế kỹ năng thực thi thuần túy (Excel, biên bản, kế hoạch, PowerPoint). Thiếu Năng lực số &rarr; thành vật cản.</p></div>
+    <div class="card red"><h3>Will Gap</h3><div class="role">Động lực</div><p>Gen Z (~70% tương lai) không tìm trung thành truyền thống mà tìm ý nghĩa công việc &amp; sự tự chủ.</p></div>
+    <div class="card red"><h3>Commitment Gap</h3><div class="role">Cam kết</div><p>Hệ giá trị khác biệt tạo vòng xoáy Tuyển dụng &rarr; Nghỉ việc &rarr; Chi phí tăng, hiệu suất đứng yên.</p></div>
+  </div>
+
+  <div class="sec"><div class="num">III</div><div class="tx"><span class="kicker">Mục III</span><h2>Mật độ Nhân tài <span>(Talent Density)</span></h2><div class="lead">Các tổ chức tinh hoa (Netflix, McKinsey, Big Four) không dùng số lượng bù chất lượng.</div></div></div>
+  <div class="formula"><div class="os">(Ít nhân sự hơn) &times; (Đãi ngộ Top thị trường) &times; (Chất lượng tinh hoa) = <b>Hiệu suất cấp số nhân</b></div></div>
+  <div class="note"><b>Nguyên lý Netflix:</b> trả lương Top of Market cho "nhân tài đỏ", dùng 30 người xuất sắc thay 50 người trung bình. Khi mật độ nhân tài cao, nhu cầu kiểm soát tự biến mất, nhường chỗ cho tự chủ &amp; sáng tạo đột phá. <b>Inbound Recruitment:</b> TA chuyển thành Recruitment Marketing — xây đường ống dẫn nhân tài như phễu khách hàng.</div>
+
+  <div class="sec"><div class="num">IV</div><div class="tx"><span class="kicker">Mục IV</span><h2>Chân dung Nhân tài <span>trong Vị trí</span></h2><div class="lead">Mô hình Keller Williams — 7 khía cạnh bóc tách đâu là Nhân tài (Talent in Role), đâu là Người không phải nhân tài.</div></div></div>
+  <div class="scroll">
+    <table class="tbl">
+      <tr><th>Khía cạnh</th><th>Nhân tài (Talent in Role)</th><th>Người không phải nhân tài</th></tr>
+      <tr><td class="a">Giải pháp / Vấn đề</td><td>Mang đến giải pháp</td><td>Luôn mang đến vấn đề</td></tr>
+      <tr><td class="a">Sự sở hữu</td><td>Coi mục tiêu công ty là mục tiêu cá nhân</td><td>Chỉ làm xong "mảnh việc", không quan tâm kết quả</td></tr>
+      <tr><td class="a">Sự chủ động</td><td>Biết mình muốn gì và tự đi tìm</td><td>Chờ được thúc đẩy</td></tr>
+      <tr><td class="a">Tiêu chuẩn</td><td>Liên tục nâng chuẩn (Raising the bar)</td><td>Không có ý niệm về tiêu chuẩn</td></tr>
+      <tr><td class="a">Sự cộng tác</td><td>Đòi hỏi &amp; chào đón người tài</td><td>Cảm thấy áp lực và sợ hãi người tài</td></tr>
+      <tr><td class="a">Ngôn ngữ</td><td>Ngôn ngữ của kết quả &amp; hành động</td><td>Ngôn ngữ giải thích ("nghĩ là, tưởng là")</td></tr>
+      <tr><td class="a">Tương tác với Sếp</td><td>Push ngược lại sếp &amp; đồng nghiệp</td><td>Cần sếp đẩy liên tục mới chuyển động</td></tr>
+    </table>
+  </div>
+
+  <div class="sec"><div class="num">V</div><div class="tx"><span class="kicker">Mục V</span><h2>Quản trị Năng lượng &amp; <span>Thời gian Lãnh đạo</span></h2><div class="lead">Một nhà lãnh đạo thường xuyên kiệt sức là dấu hiệu của việc quản trị nhân tài sai lầm.</div></div></div>
+  <div class="two">
+    <div class="a"><div class="os">Câu hỏi 1</div><p>Bạn đang dành năng lượng cho ai? &mdash; thường là nhóm "Not Talent" để sửa lỗi.</p></div>
+    <div class="b"><div class="os">Câu hỏi 2</div><p>Bạn được tiếp năng lượng bởi ai? &mdash; làm việc với người tài giúp sếp "sạc pin".</p></div>
+  </div>
+  <div class="note"><b>Double Loss (mất mát kép):</b> dồn 100% pin sửa lỗi nhân sự kém &rarr; vừa mất thời gian, vừa "cùn" tư duy. <b>Giải pháp — Block Time:</b> khóa lịch kỷ luật cho việc quan trọng nhất (tiếp nguồn nhân tài, đào tạo Top Leader, hoạch định chiến lược); đừng để sự vụ "ăn thịt" thời gian chiến lược.</div>
+
+  <div class="sec"><div class="num">VI</div><div class="tx"><span class="kicker">Mục VI</span><h2>Thực thi EB &amp; EVP <span>— mỗi "linh hồn" hút một loại nhân tài</span></h2><div class="lead">EB phải đi từ Authenticity: "Vỏ" (truyền thông) không khớp "Hồn" (triết lý) chính là mầm mống khủng hoảng.</div></div></div>
+  <div class="grid g4">
+    <div class="card red"><h3>Ona Group</h3><div class="role">Xanh &amp; Trao quyền</div><p>Giá trị 6T; 90% leader là nữ; tặng ô tô cho leader xuất sắc.</p><div class="sig"><span class="l">Hút</span> &nbsp;Nhân tài giá trị bền vững (ESG).</div></div>
+    <div class="card red"><h3>GIP</h3><div class="role">Cùng chiến đấu</div><p>Founder trực tiếp làm shipper; CEO đích thân onboarding truyền lửa.</p><div class="sig"><span class="l">Hút</span> &nbsp;Người đồng cam cộng khổ vì sứ mệnh.</div></div>
+    <div class="card red"><h3>GDI</h3><div class="role">Chuẩn mực</div><p>Chuyển "cò đất" &rarr; "chuyên gia BĐS"; văn phòng 5 sao, AI, quỹ thiện nguyện.</p><div class="sig"><span class="l">Hút</span> &nbsp;Nhân tài tham vọng chuyên nghiệp.</div></div>
+    <div class="card red"><h3>Game Studio</h3><div class="role">Bài học "chiều hư"</div><p>Truyền thông một chiều về quyền lợi (14 tháng lương, gym) mà thiếu cam kết hiệu suất.</p><div class="sig"><span class="l">Cảnh báo</span> &nbsp;Chỉ hút người lười nếu không cân đối hai chiều.</div></div>
+  </div>
+
+  <div class="sec"><div class="num">VII</div><div class="tx"><span class="kicker">Mục VII</span><h2>Quy trình <span>6 bước triển khai EB</span> &amp; Inbound</h2></div></div>
+  <div class="steps s6">
+    <div class="step"><div class="n">1</div><h3>Đặc tính TH</h3><p>Logo, Slogan đồng nhất.</p></div>
+    <div class="step"><div class="n">2</div><h3>Cải tiến Policy</h3><p>Chính sách phản chiếu triết lý gốc.</p></div>
+    <div class="step"><div class="n">3</div><h3>Xác định đối tượng</h3><p>Nội bộ, ứng viên, cựu NV (Alumni).</p></div>
+    <div class="step"><div class="n">4</div><h3>Kế hoạch content</h3><p>Nội dung dựa trên sự thật (Authentic).</p></div>
+    <div class="step"><div class="n">5</div><h3>Đa kênh</h3><p>Website, TikTok, LinkedIn...</p></div>
+    <div class="step"><div class="n">6</div><h3>Đo lường</h3><p>Đo lường &amp; hiệu chỉnh.</p></div>
+  </div>
+  <div class="note"><b>Mẹo AI:</b> dùng AI thiết lập bộ Voice Kit &amp; Tone of Voice đồng nhất phong cách lãnh đạo, tạo bộ Hashtag &amp; từ khóa riêng để ghi dấu ấn trong tâm trí ứng viên.</div>
+
+  <div class="sec"><div class="num">VIII</div><div class="tx"><span class="kicker">Mục VIII</span><h2>Quản trị Dữ liệu &amp; <span>Trải nghiệm Ứng viên</span></h2><div class="lead">Dữ liệu ứng viên (CV Pool) là tài sản, không phải dữ liệu chết.</div></div></div>
+  <div class="bignum">
+    <div class="oc"><div class="big">3.000</div><div class="t">CV trong Pool</div><p>Case P-Y — tài sản tĩnh cần đánh thức</p></div>
+    <div class="oc"><div class="big">50%</div><div class="t">Tỷ lệ chuyển đổi</div><p>Chỉ bằng re-up 6 tháng/lần, không tốn phí quảng cáo</p></div>
+  </div>
+  <div class="sub">Fact vs Conclusion — "Cho tôi xin phách!"</div>
+  <div class="chain">
+    <div class="oc"><span class="os">Quan sát</span><p>Nhận định ban đầu (dễ cảm tính)</p></div><div class="arr">&rarr;</div>
+    <div class="oc red"><span class="os">Fact &amp; Figure</span><p>Bằng chứng: "TS tại Nhật, CEO phòng khám, chi 2 tỷ thuê tư vấn"</p></div><div class="arr">&rarr;</div>
+    <div class="oc"><span class="os">Conclusion</span><p>Từ đó mới kết luận: "thông minh &amp; quyết liệt"</p></div>
+  </div>
+  <div class="sub">Mô hình 3 Fit đánh giá</div>
+  <div class="grid g3">
+    <div class="card red"><h3>Culture Fit</h3><p>Cùng hệ giá trị.</p></div>
+    <div class="card red"><h3>Skill Fit</h3><p>Có "phách" (bằng chứng) thực thi.</p></div>
+    <div class="card red"><h3>Will / World Fit</h3><p>Mục tiêu cá nhân khớp lộ trình công ty.</p></div>
+  </div>
+  <div class="sub">Quản trị khủng hoảng truyền thông tuyển dụng</div>
+  <div class="steps s3">
+    <div class="step"><div class="n">1</div><h3>Không đôi co</h3><p>Do Not Engage — phản pháo trên nền tảng ẩn danh chỉ tăng SEO cho họ, kéo dài khủng hoảng.</p></div>
+    <div class="step"><div class="n">2</div><h3>Kênh chính thống</h3><p>Website, Fanpage đưa thông tin minh bạch đè luồng dư luận xấu.</p></div>
+    <div class="step"><div class="n">3</div><h3>Tư duy phễu lọc</h3><p>Bài "bóc phốt" ép kỷ luật lại hút đúng người khao khát kỷ luật — khủng hoảng thành bài test văn hóa.</p></div>
+  </div>
+  <div class="note"><b>Thông điệp kết — System First:</b> thoát tình trạng "Carry monkeys" (vấn đề nhân viên nhảy lên đầu CEO). Vòng lặp Mật độ Nhân tài: EVP &rarr; Pipeline &rarr; Fact-based Selection &rarr; Talent Density &rarr; lặp lại — lợi thế cạnh tranh bền vững không thể sao chép.</div>
+
+  <div class="nav" style="margin-top:26px"><a class="home" href="ban-do-tong.html">&larr; Bản đồ tổng</a><a href="buoi-1.html">&#9664; Buổi 1</a><a href="buoi-3.html">Buổi 3: Hệ thống Lương/KPI &amp; Đánh giá &rarr;</a></div>
+  <footer><span class="b">XLEADER ACADEMY</span><span>Buổi 2 — Triết lý FIT, Mật độ Nhân tài &amp; Thực thi EB</span><span>Tư duy Quản trị gốc</span></footer>
+</div>
+</body>
+</html>
